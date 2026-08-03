@@ -1,0 +1,301 @@
+<Page x:Class="AS_MUZ_UCHET.Pages.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="750" d:DesignWidth="1000"
+      Title="Отчёты" Background="Transparent">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Заголовок -->
+            <RowDefinition Height="Auto"/>
+            <!-- Вкладки -->
+            <RowDefinition Height="*"/>
+            <!-- Контент -->
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Отчётность и ведомости" Foreground="#332A24" FontSize="20" FontWeight="Bold"/>
+            <TextBlock Text="Аналитика успеваемости, индивидуальные и четвертные ведомости" Foreground="#7D6E65" FontSize="12" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <!-- Вкладки-кнопки -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Name="BtnTabStats"    Content="📊 Средние баллы"         Click="TabButton_Click" Height="34" Padding="16,0" FontWeight="SemiBold" Background="#8C7D73" Foreground="White" BorderThickness="0" Margin="0,0,6,0"/>
+            <Button Name="BtnTabStudent"  Content="📋 Ведомость ученика"      Click="TabButton_Click" Height="34" Padding="16,0" FontWeight="SemiBold" Background="#FDFBF7" Foreground="#332A24" BorderBrush="#D1C4B9" BorderThickness="1" Margin="0,0,6,0"/>
+            <Button Name="BtnTabQuarter" Content="📄 Четвертная ведомость"   Click="TabButton_Click" Height="34" Padding="16,0" FontWeight="SemiBold" Background="#FDFBF7" Foreground="#332A24" BorderBrush="#D1C4B9" BorderThickness="1"/>
+        </StackPanel>
+
+        <!-- ===================== КОНТЕНТ ВКЛАДОК ===================== -->
+        <Grid Grid.Row="2">
+
+            <!-- ===== ВКЛАДКА 1: СРЕДНИЕ БАЛЛЫ ===== -->
+            <Grid Name="TabStats" Visibility="Visible">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- По преподавателям -->
+                <Border Grid.Row="0" Grid.Column="0" Background="White" CornerRadius="8"
+                        BorderBrush="#E6DCD2" BorderThickness="1" Margin="0,0,6,6" Padding="12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Средний балл по преподавателям"
+                                   Foreground="#332A24" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <DataGrid Name="dgStatTeachers" Grid.Row="1"
+                                  AutoGenerateColumns="True"
+                                  Background="Transparent" BorderThickness="0"
+                                  RowBackground="White" AlternatingRowBackground="#FDFBF7"
+                                  Foreground="#332A24"
+                                  HorizontalGridLinesBrush="#EFEAE4" VerticalGridLinesBrush="#EFEAE4"
+                                  CanUserAddRows="False" IsReadOnly="True"
+                                  GridLinesVisibility="All" RowHeight="30">
+                            <DataGrid.Resources>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#8C7D73"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Padding" Value="10,6"/>
+                                </Style>
+                            </DataGrid.Resources>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+
+                <!-- По специальностям -->
+                <Border Grid.Row="0" Grid.Column="1" Background="White" CornerRadius="8"
+                        BorderBrush="#E6DCD2" BorderThickness="1" Margin="6,0,0,6" Padding="12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Средний балл по специальностям"
+                                   Foreground="#332A24" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <DataGrid Name="dgStatSpec" Grid.Row="1"
+                                  AutoGenerateColumns="True"
+                                  Background="Transparent" BorderThickness="0"
+                                  RowBackground="White" AlternatingRowBackground="#FDFBF7"
+                                  Foreground="#332A24"
+                                  HorizontalGridLinesBrush="#EFEAE4" VerticalGridLinesBrush="#EFEAE4"
+                                  CanUserAddRows="False" IsReadOnly="True"
+                                  GridLinesVisibility="All" RowHeight="30">
+                            <DataGrid.Resources>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#8C7D73"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Padding" Value="10,6"/>
+                                </Style>
+                            </DataGrid.Resources>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+
+                <!-- По предметам -->
+                <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Background="White" CornerRadius="8"
+                        BorderBrush="#E6DCD2" BorderThickness="1" Margin="0,0,0,0" Padding="12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Средний балл по предметам"
+                                   Foreground="#332A24" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <DataGrid Name="dgStatItems" Grid.Row="1"
+                                  AutoGenerateColumns="True"
+                                  Background="Transparent" BorderThickness="0"
+                                  RowBackground="White" AlternatingRowBackground="#FDFBF7"
+                                  Foreground="#332A24"
+                                  HorizontalGridLinesBrush="#EFEAE4" VerticalGridLinesBrush="#EFEAE4"
+                                  CanUserAddRows="False" IsReadOnly="True"
+                                  GridLinesVisibility="All" RowHeight="30">
+                            <DataGrid.Resources>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#8C7D73"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Padding" Value="10,6"/>
+                                </Style>
+                            </DataGrid.Resources>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ===== ВКЛАДКА 2: ВЕДОМОСТЬ УЧЕНИКА ===== -->
+            <Grid Name="TabStudent" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Панель выбора -->
+                <Border Grid.Row="0" Background="#FDFBF7" CornerRadius="8"
+                        BorderBrush="#E6DCD2" BorderThickness="1" Padding="15" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="Ученик:" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                            <ComboBox Name="cmbStudentReport" Height="30" VerticalContentAlignment="Center"
+                                      SelectionChanged="cmbStudentReport_SelectionChanged"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Text="Год обучения:" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                            <ComboBox Name="cmbYearReport" Height="30" Width="120" VerticalContentAlignment="Center">
+                                <ComboBoxItem Content="Все годы"/>
+                                <ComboBoxItem Content="1" IsSelected="True"/>
+                                <ComboBoxItem Content="2"/>
+                                <ComboBoxItem Content="3"/>
+                                <ComboBoxItem Content="4"/>
+                                <ComboBoxItem Content="5"/>
+                                <ComboBoxItem Content="6"/>
+                                <ComboBoxItem Content="7"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Content="🔍 Сформировать" Name="BtnBuildStudentReport"
+                                Click="BtnBuildStudentReport_Click"
+                                Height="30" Padding="14,0" Margin="0,18,8,0"
+                                Background="#8C7D73" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+
+                        <Button Grid.Column="3" Content="📥 Экспорт в Excel" Name="BtnExportStudent"
+                                Click="BtnExportStudent_Click"
+                                Height="30" Padding="14,0" Margin="0,18,0,0"
+                                Background="#4A3B32" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                IsEnabled="False"/>
+                    </Grid>
+                </Border>
+
+                <!-- Таблица результатов -->
+                <Border Grid.Row="1" Background="White" CornerRadius="8"
+                        BorderBrush="#E6DCD2" BorderThickness="1" Padding="10">
+                    <DataGrid Name="dgStudentReport"
+                              AutoGenerateColumns="True"
+                              Background="Transparent" BorderThickness="0"
+                              RowBackground="White" AlternatingRowBackground="#FDFBF7"
+                              Foreground="#332A24"
+                              HorizontalGridLinesBrush="#EFEAE4" VerticalGridLinesBrush="#EFEAE4"
+                              CanUserAddRows="False" IsReadOnly="True"
+                              GridLinesVisibility="All" RowHeight="30">
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#8C7D73"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding" Value="10,6"/>
+                            </Style>
+                        </DataGrid.Resources>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- ===== ВКЛАДКА 3: ЧЕТВЕРТНАЯ ВЕДОМОСТЬ ===== -->
+            <Grid Name="TabQuarter" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Панель выбора ученика и четверти -->
+                <Border Grid.Row="0" Background="#FDFBF7" CornerRadius="8"
+                        BorderBrush="#E6DCD2" BorderThickness="1" Padding="15" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="Ученик:" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                            <ComboBox Name="cmbQStudent" Height="30" VerticalContentAlignment="Center"
+                                      SelectionChanged="cmbQStudent_SelectionChanged"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Text="Четверть:" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                            <ComboBox Name="cmbQQuarter" Height="30" Width="90" VerticalContentAlignment="Center">
+                                <ComboBoxItem Content="I" IsSelected="True"/>
+                                <ComboBoxItem Content="II"/>
+                                <ComboBoxItem Content="III"/>
+                                <ComboBoxItem Content="IV"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Content="🔍 Сформировать" Name="BtnBuildQuarter"
+                                Click="BtnBuildQuarter_Click"
+                                Height="30" Padding="14,0" Margin="0,18,8,0"
+                                Background="#8C7D73" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+
+                        <Button Grid.Column="3" Content="📥 Экспорт в Excel" Name="BtnExportQuarter"
+                                Click="BtnExportQuarter_Click"
+                                Height="30" Padding="14,0" Margin="0,18,0,0"
+                                Background="#4A3B32" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                IsEnabled="False"/>
+                    </Grid>
+                </Border>
+
+                <!-- Карточка данных ученика (подтягивается автоматически) -->
+                <Border Grid.Row="1" Name="StudentInfoCard" Visibility="Collapsed"
+                        Background="White" CornerRadius="8"
+                        BorderBrush="#E6DCD2" BorderThickness="1" Padding="12" Margin="0,0,0,8">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Foreground="#8C7D73" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0">Специальность:</TextBlock>
+                        <TextBlock Name="TxtQSpec"    Foreground="#332A24" FontSize="11" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                        <TextBlock Foreground="#8C7D73" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0">Учебный план:</TextBlock>
+                        <TextBlock Name="TxtQPlan"    Foreground="#332A24" FontSize="11" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                        <TextBlock Foreground="#8C7D73" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0">Год обучения:</TextBlock>
+                        <TextBlock Name="TxtQYear"    Foreground="#332A24" FontSize="11" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                        <TextBlock Foreground="#8C7D73" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0">Преподаватель:</TextBlock>
+                        <TextBlock Name="TxtQTeacher" Foreground="#332A24" FontSize="11" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Предпросмотр ведомости -->
+                <Border Grid.Row="2" Background="White" CornerRadius="8"
+                        BorderBrush="#E6DCD2" BorderThickness="1" Padding="10">
+                    <DataGrid Name="dgQuarterReport"
+                              AutoGenerateColumns="True"
+                              Background="Transparent" BorderThickness="0"
+                              RowBackground="White" AlternatingRowBackground="#FDFBF7"
+                              Foreground="#332A24"
+                              HorizontalGridLinesBrush="#EFEAE4" VerticalGridLinesBrush="#EFEAE4"
+                              CanUserAddRows="False" IsReadOnly="True"
+                              GridLinesVisibility="All" RowHeight="30">
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#8C7D73"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding" Value="10,6"/>
+                            </Style>
+                        </DataGrid.Resources>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+        </Grid>
+    </Grid>
+</Page>

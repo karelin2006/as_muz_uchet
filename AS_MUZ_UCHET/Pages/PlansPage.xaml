@@ -1,0 +1,167 @@
+<Page x:Class="AS_MUZ_UCHET.Pages.PlansPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="750" d:DesignWidth="900"
+      Title="Учебные планы" Background="Transparent">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- Заголовок -->
+            <RowDefinition Height="Auto"/>   <!-- Таблица планов -->
+            <RowDefinition Height="Auto"/>   <!-- Панель добавления/редактирования плана -->
+            <RowDefinition Height="Auto"/>   <!-- Заголовок раздела предметов -->
+            <RowDefinition Height="*"/>      <!-- Таблица предметов -->
+            <RowDefinition Height="Auto"/>   <!-- Панель добавления предмета в план -->
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Управление учебными планами" Foreground="#332A24" FontSize="20" FontWeight="Bold"/>
+                <TextBlock Text="Выберите план чтобы увидеть его предметы по специальностям" Foreground="#7D6E65" FontSize="12" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Button Name="btnOpenPlanPanel" Grid.Column="1" Content="+ Добавить план" Click="btnOpenPlanPanel_Click"
+                    Height="32" Padding="15,0" Background="#8C7D73" Foreground="White" FontWeight="Bold" BorderBrush="#7D6E65"/>
+        </Grid>
+
+        <!-- Таблица планов -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="5" BorderBrush="#E6DCD2" BorderThickness="1" MaxHeight="160" Margin="0,0,0,6">
+            <DataGrid Name="dgPlans"
+                      AutoGenerateColumns="True"
+                      AutoGeneratingColumn="dgPlans_AutoGeneratingColumn"
+                      Background="Transparent" BorderThickness="0"
+                      RowBackground="White" AlternatingRowBackground="#FDFBF7"
+                      Foreground="#332A24"
+                      HorizontalGridLinesBrush="#EFEAE4" VerticalGridLinesBrush="#EFEAE4"
+                      CanUserAddRows="False" GridLinesVisibility="All" RowHeight="32"
+                      SelectionChanged="dgPlans_SelectionChanged">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#8C7D73"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                    </Style>
+                </DataGrid.Resources>
+            </DataGrid>
+        </Border>
+
+        <!-- Панель редактирования плана -->
+        <Border Name="PlanPanel" Grid.Row="2" Visibility="Collapsed" Background="#FDFBF7"
+                BorderBrush="#E6DCD2" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+            <StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <TextBlock Name="lblPlanTitle" Text="Новый план" Foreground="#332A24" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Name="btnClosePlanPanel" Content="✕" Click="btnClosePlanPanel_Click"
+                            HorizontalAlignment="Right" Background="Transparent" Foreground="#7D6E65"
+                            BorderThickness="0" Cursor="Hand" FontWeight="SemiBold" Width="24"/>
+                </Grid>
+                <TextBox Name="txtPlanId" Visibility="Collapsed" IsReadOnly="True"/>
+                <UniformGrid Columns="3">
+                    <StackPanel Margin="4">
+                        <TextBlock Text="Название плана:" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBox Name="txtPlanName" Height="28" VerticalContentAlignment="Center" Padding="5,0"/>
+                    </StackPanel>
+                    <StackPanel Margin="4">
+                        <TextBlock Text="Срок обучения (лет):" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBox Name="txtCountYears" Height="28" VerticalContentAlignment="Center" Padding="5,0"/>
+                    </StackPanel>
+                    <StackPanel Margin="4" VerticalAlignment="Bottom">
+                        <UniformGrid Columns="2" Margin="0,4,0,0">
+                            <Button Name="btnSavePlan" Content="Сохранить" Click="btnSavePlan_Click"
+                                    Height="28" Background="#8C7D73" Foreground="White" FontWeight="Bold" BorderThickness="0" Margin="0,0,3,0"/>
+                            <Button Name="btnDeletePlan" Content="Удалить" Click="btnDeletePlan_Click"
+                                    Height="28" Background="#E6DCD2" Foreground="#AA3333" FontWeight="Bold" BorderBrush="#D1C4B9" Margin="3,0,0,0"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+
+        <!-- Заголовок раздела предметов -->
+        <Grid Grid.Row="3" Margin="0,4,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Name="lblSubjectsTitle" Text="Выберите план выше" Foreground="#332A24" FontSize="14" FontWeight="Bold"/>
+                <TextBlock Text="Предметы по специальностям для выбранного плана" Foreground="#7D6E65" FontSize="11"/>
+            </StackPanel>
+            <Button Name="btnOpenSubjectPanel" Grid.Column="1" Content="+ Добавить предмет" Click="btnOpenSubjectPanel_Click"
+                    Height="30" Padding="12,0" Background="#8C7D73" Foreground="White" FontWeight="Bold"
+                    BorderBrush="#7D6E65" IsEnabled="False"/>
+        </Grid>
+
+        <!-- Таблица предметов плана -->
+        <Border Grid.Row="4" Background="White" CornerRadius="8" Padding="5" BorderBrush="#E6DCD2" BorderThickness="1">
+            <DataGrid Name="dgSubjects"
+                      AutoGenerateColumns="True"
+                      AutoGeneratingColumn="dgSubjects_AutoGeneratingColumn"
+                      Background="Transparent" BorderThickness="0"
+                      RowBackground="White" AlternatingRowBackground="#FDFBF7"
+                      Foreground="#332A24"
+                      HorizontalGridLinesBrush="#EFEAE4" VerticalGridLinesBrush="#EFEAE4"
+                      CanUserAddRows="False" GridLinesVisibility="All" RowHeight="32"
+                      SelectionChanged="dgSubjects_SelectionChanged">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#8C7D73"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                    </Style>
+                </DataGrid.Resources>
+            </DataGrid>
+        </Border>
+
+        <!-- Панель добавления/редактирования предмета -->
+        <Border Name="SubjectPanel" Grid.Row="5" Visibility="Collapsed" Background="#FDFBF7"
+                BorderBrush="#E6DCD2" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+            <StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <TextBlock Name="lblSubjectPanelTitle" Text="Добавить предмет в план" Foreground="#332A24" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Name="btnCloseSubjectPanel" Content="✕" Click="btnCloseSubjectPanel_Click"
+                            HorizontalAlignment="Right" Background="Transparent" Foreground="#7D6E65"
+                            BorderThickness="0" Cursor="Hand" Width="24"/>
+                </Grid>
+                <TextBox Name="txtSubjectId" Visibility="Collapsed" IsReadOnly="True"/>
+                <UniformGrid Columns="4">
+                    <StackPanel Margin="4">
+                        <TextBlock Text="Специальность:" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ComboBox Name="cmbSubjSpec" Height="28" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="4">
+                        <TextBlock Text="Предмет:" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ComboBox Name="cmbSubjItem" Height="28" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="4">
+                        <TextBlock Text="Год обучения:" Foreground="#332A24" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ComboBox Name="cmbSubjYear" Height="28" VerticalContentAlignment="Center">
+                            <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/>
+                            <ComboBoxItem Content="3"/><ComboBoxItem Content="4"/>
+                            <ComboBoxItem Content="5"/><ComboBoxItem Content="6"/>
+                            <ComboBoxItem Content="7"/><ComboBoxItem Content="8"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="4">
+                        <TextBlock Text="Часов в год:" Foreground="#332A24" FontSize="11" Margin="0,0,0,4"/>
+                        <TextBox Name="txtHours" Height="28" VerticalContentAlignment="Center" Padding="5,0"/>
+                    </StackPanel>
+                </UniformGrid>
+                <UniformGrid Columns="2" Margin="0,8,0,0">
+                    <Button Name="btnSaveSubject" Content="Сохранить" Click="btnSaveSubject_Click"
+                            Height="32" Margin="0,0,4,0" Background="#8C7D73" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+                    <Button Name="btnDeleteSubject" Content="Удалить запись" Click="btnDeleteSubject_Click"
+                            Height="32" Margin="4,0,0,0" Background="#E6DCD2" Foreground="#AA3333" FontWeight="Bold" BorderBrush="#D1C4B9"/>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,129 @@
+<Page x:Class="AS_MUZ_UCHET.Pages.ProgressPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="900"
+      Title="Успеваемость" Background="Transparent">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Журнал успеваемости и оценок" Foreground="#332A24" FontSize="20" FontWeight="Bold"/>
+                <TextBlock Text="Выберите запись для изменения или нажмите 'Выставить новую оценку'" Foreground="#7D6E65" FontSize="12" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Button Name="btnOpenAddPanel" Grid.Column="1" Content="+ Выставить новую оценку" Click="btnOpenAddPanel_Click" Height="32" Padding="15,0" Background="#8C7D73" Foreground="White" FontWeight="Bold" BorderBrush="#7D6E65"/>
+        </Grid>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="5" BorderBrush="#E6DCD2" BorderThickness="1">
+            <DataGrid Name="dgProgress" 
+                      AutoGenerateColumns="True"
+                      AutoGeneratingColumn="dgProgress_AutoGeneratingColumn"
+                      Background="Transparent" BorderThickness="0"
+                      RowBackground="White" AlternatingRowBackground="#FDFBF7"
+                      Foreground="#332A24"
+                      HorizontalGridLinesBrush="#EFEAE4" VerticalGridLinesBrush="#EFEAE4"
+                      CanUserAddRows="False" GridLinesVisibility="All" RowHeight="32"
+                      SelectionChanged="dgProgress_SelectionChanged">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#8C7D73"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                        <Setter Property="BorderBrush" Value="#7D6E65"/>
+                    </Style>
+                </DataGrid.Resources>
+            </DataGrid>
+        </Border>
+
+        <Border Name="ActionPanel" Grid.Row="2" Visibility="Collapsed" Background="#FDFBF7" BorderBrush="#E6DCD2" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,15,0,0">
+            <StackPanel>
+                <Grid Margin="0,0,0,10">
+                    <TextBlock Name="lblPanelTitle" Text="Редактирование оценки" Foreground="#332A24" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Name="btnClosePanel" Content="✕ Закрыть панель" Click="btnClosePanel_Click" HorizontalAlignment="Right" Background="Transparent" Foreground="#7D6E65" BorderThickness="0" Cursor="Hand" FontWeight="SemiBold"/>
+                </Grid>
+                <Separator Background="#EFEAE4" Margin="0,0,0,10"/>
+
+                <TextBox Name="txtId" Visibility="Collapsed" IsReadOnly="True"/>
+
+                <!-- Строка 1: Студент, Предмет, Преподаватель -->
+                <UniformGrid Columns="3" Margin="0,0,0,5">
+                    <StackPanel Margin="5">
+                        <TextBlock Text="Студент:" Foreground="#332A24" Margin="0,0,0,5" FontSize="11" FontWeight="Bold"/>
+                        <ComboBox Name="cmbStudent" Height="28" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="5">
+                        <TextBlock Text="Предмет:" Foreground="#332A24" Margin="0,0,0,5" FontSize="11" FontWeight="Bold"/>
+                        <ComboBox Name="cmbItem" Height="28" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="5">
+                        <TextBlock Text="Преподаватель:" Foreground="#332A24" Margin="0,0,0,5" FontSize="11" FontWeight="Bold"/>
+                        <ComboBox Name="cmbTeacher" Height="28" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                </UniformGrid>
+
+                <!-- Строка 2: Оценка, Тип оценки, Год обучения, Дата -->
+                <UniformGrid Columns="4" Margin="0,0,0,15">
+                    <StackPanel Margin="5">
+                        <TextBlock Text="Оценка:" Foreground="#332A24" Margin="0,0,0,5" FontSize="11" FontWeight="Bold"/>
+                        <ComboBox Name="cmbMark" Height="28" VerticalContentAlignment="Center">
+                            <ComboBoxItem Content="5"/>
+                            <ComboBoxItem Content="4"/>
+                            <ComboBoxItem Content="3"/>
+                            <ComboBoxItem Content="2"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="5">
+                        <TextBlock Text="Тип оценки:" Foreground="#332A24" Margin="0,0,0,5" FontSize="11"/>
+                        <ComboBox Name="cmbTypeMark" Height="28" VerticalContentAlignment="Center">
+                            <ComboBoxItem Content="1 четверть"/>
+                            <ComboBoxItem Content="2 четверть"/>
+                            <ComboBoxItem Content="3 четверть"/>
+                            <ComboBoxItem Content="4 четверть"/>
+                            <ComboBoxItem Content="Годовая"/>
+                            <ComboBoxItem Content="Экзамен"/>
+                            <ComboBoxItem Content="Зачёт"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="5">
+                        <TextBlock Text="Год обучения:" Foreground="#332A24" Margin="0,0,0,5" FontSize="11" FontWeight="Bold"/>
+                        <ComboBox Name="cmbYearNumber" Height="28" VerticalContentAlignment="Center">
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="2"/>
+                            <ComboBoxItem Content="3"/>
+                            <ComboBoxItem Content="4"/>
+                            <ComboBoxItem Content="5"/>
+                            <ComboBoxItem Content="6"/>
+                            <ComboBoxItem Content="7"/>
+                            <ComboBoxItem Content="8"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="5">
+                        <TextBlock Text="Дата выставления:" Foreground="#332A24" Margin="0,0,0,5" FontSize="11"/>
+                        <DatePicker Name="dpDateMark" Height="28" VerticalContentAlignment="Center" Padding="5,0"/>
+                    </StackPanel>
+                </UniformGrid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Name="btnSaveAction" Grid.Column="0" Content="Сохранить" Click="btnSaveAction_Click" Height="36" Margin="4" Background="#8C7D73" Foreground="White" FontWeight="Bold" BorderBrush="#7D6E65"/>
+                    <Button Name="btnDelete" Grid.Column="1" Content="Удалить оценку" Click="btnDelete_Click" Height="36" Margin="4" Background="#E6DCD2" Foreground="#AA3333" FontWeight="Bold" BorderBrush="#D1C4B9"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
